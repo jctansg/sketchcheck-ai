@@ -1,0 +1,18 @@
+{
+  "name": "SketchCheck AI",
+  "short_name": "SketchCheck",
+  "description": "Upload a drawing for a scored critique of proportions, perspective, line quality, shading and composition — or compare up to six drawings. Bring your own AI endpoint.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f2e9",
+  "theme_color": "#16181c",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

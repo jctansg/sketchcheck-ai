@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>
+/* Apply the saved theme before first paint to avoid a flash. */
+try {
+  var saved = JSON.parse(localStorage.getItem('sketchcheck-ai') || 'null');
+  if (saved && saved.theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+} catch (e) {}
+</script>
+<title>SketchCheck AI — coach de dibujo con IA</title>
+<meta name="description" content="Sube un dibujo para recibir una crítica puntuadas de proporciones, perspectiva, calidad de línea, sombreado y composición — o compara hasta seis dibujos y descubre cuál se lee más fuerte. Trae tu propio endpoint de IA compatible con OpenAI.">
+<meta name="keywords" content="AI drawing critique, art feedback, sketch review, drawing coach, compare drawings, BYOK AI">
+<meta name="author" content="AIKit">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" id="themeColor" content="#f6f2e9">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://jctansg.github.io/sketchcheck-ai/es.html">
+<link rel="alternate" hreflang="en" href="https://jctansg.github.io/sketchcheck-ai/">
+<link rel="alternate" hreflang="zh" href="https://jctansg.github.io/sketchcheck-ai/zh.html">
+<link rel="alternate" hreflang="hi" href="https://jctansg.github.io/sketchcheck-ai/hi.html">
+<link rel="alternate" hreflang="es" href="https://jctansg.github.io/sketchcheck-ai/es.html">
+<link rel="alternate" hreflang="fr" href="https://jctansg.github.io/sketchcheck-ai/fr.html">
+<link rel="alternate" hreflang="id" href="https://jctansg.github.io/sketchcheck-ai/id.html">
+<link rel="alternate" hreflang="pt" href="https://jctansg.github.io/sketchcheck-ai/pt.html">
+<link rel="alternate" hreflang="ru" href="https://jctansg.github.io/sketchcheck-ai/ru.html">
+<link rel="alternate" hreflang="ar" href="https://jctansg.github.io/sketchcheck-ai/ar.html">
+<link rel="alternate" hreflang="ja" href="https://jctansg.github.io/sketchcheck-ai/ja.html">
+<link rel="alternate" hreflang="ko" href="https://jctansg.github.io/sketchcheck-ai/ko.html">
+<link rel="alternate" hreflang="vn" href="https://jctansg.github.io/sketchcheck-ai/vn.html">
+<link rel="alternate" hreflang="x-default" href="https://jctansg.github.io/sketchcheck-ai/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jctansg.github.io/sketchcheck-ai/es.html">
+<meta property="og:title" content="SketchCheck AI — coach de dibujo con IA">
+<meta property="og:description" content="Sube un dibujo para recibir una crítica puntuadas de proporciones, perspectiva, calidad de línea, sombreado y composición — o compara hasta seis dibujos y descubre cuál se lee más fuerte. Trae tu propio endpoint de IA compatible con OpenAI.">
+<meta property="og:site_name" content="AIKit">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="ar_SA">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:image" content="https://jctansg.github.io/sketchcheck-ai/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="SketchCheck AI — scored drawing critiques and side-by-side comparison.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SketchCheck AI — coach de dibujo con IA">
+<meta name="twitter:description" content="Sube un dibujo para recibir una crítica puntuadas de proporciones, perspectiva, calidad de línea, sombreado y composición — o compara hasta seis dibujos y descubre cuál se lee más fuerte. Trae tu propio endpoint de IA compatible con OpenAI.">
+<meta name="twitter:image" content="https://jctansg.github.io/sketchcheck-ai/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "url": "https://jctansg.github.io/sketchcheck-ai/es.html",
+  "inLanguage": "es",
+  "name": "SketchCheck AI",
+  "description": "Sube un dibujo para recibir una crítica puntuadas de proporciones, perspectiva, calidad de línea, sombreado y composición — o compara hasta seis dibujos y descubre cuál se lee más fuerte. Trae tu propio endpoint de IA compatible con OpenAI.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "Scored critique across five fundamentals: proportions, perspective, line quality, shading, composition",
+    "Annotations pinned on the drawing itself",
+    "What works, what to fix next, next steps and a daily practice drill",
+    "Compare two to six drawings with a ranked table and winner",
+    "Optional brief: subject, medium and self-described level",
+    "Bring your own OpenAI-compatible vision endpoint",
+    "Private by default — drawings go only to your endpoint"
+  ]
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%3E%3Crect%20width='40'%20height='40'%20rx='11'%20fill='%2315160f'/%3E%3Cpath%20d='M11%2026.5l1.6-5.2%2010-10a2.6%202.6%200%200%201%203.7%200l1.4%201.4a2.6%202.6%200%200%201%200%203.7l-10%2010z'%20fill='none'%20stroke='%235ac9a7'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+<header class="topbar">
+  <div class="bar">
+    <button class="brand" id="brandHome" type="button" title="SketchCheck AI" aria-label="SketchCheck AI">
+      <span class="sigil" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20.5 5.4 15 16.6 3.8a2 2 0 0 1 2.8 0l.8.8a2 2 0 0 1 0 2.8L9 18.6z"/><path d="M4 20.5 9 18.6"/></svg>
+      </span>
+      <span>
+        <span class="brandName">SketchCheck AI</span>
+      </span>
+    </button>
+    <div class="barRight">
+      <button class="statusPill" id="statusPill" type="button" title="Open AI settings" data-i18n-attr="title:status.openSettings">
+        <i></i><span id="statusText" data-i18n="status.noEndpoint">No endpoint</span>
+      </button>
+      <button class="btn primary connectBtn" id="connectBtn" type="button" hidden>
+        <svg class="connectIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>
+        <span data-i18n="connect.btn">Connect your AI</span>
+      </button>
+      <div class="lang-select" id="langSelect">
+        <button class="lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+          <span class="lang-full">English</span><span class="lang-code">EN</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <ul class="lang-menu" role="listbox" hidden>
+          <li role="option" data-value="index.html" data-full="English" data-code="EN" aria-selected="true">English</li>
+          <li role="option" data-value="zh.html" data-full="中文" data-code="ZH" aria-selected="false">中文</li>
+          <li role="option" data-value="hi.html" data-full="हिन्दी" data-code="HI" aria-selected="false">हिन्दी</li>
+          <li role="option" data-value="es.html" data-full="Español" data-code="ES" aria-selected="false">Español</li>
+          <li role="option" data-value="fr.html" data-full="Français" data-code="FR" aria-selected="false">Français</li>
+          <li role="option" data-value="id.html" data-full="Bahasa Indonesia" data-code="ID" aria-selected="false">Bahasa Indonesia</li>
+          <li role="option" data-value="pt.html" data-full="Português" data-code="PT" aria-selected="false">Português</li>
+          <li role="option" data-value="ru.html" data-full="Русский" data-code="RU" aria-selected="false">Русский</li>
+          <li role="option" data-value="ar.html" data-full="العربية" data-code="AR" aria-selected="false">العربية</li>
+          <li role="option" data-value="ja.html" data-full="日本語" data-code="JA" aria-selected="false">日本語</li>
+          <li role="option" data-value="ko.html" data-full="한국어" data-code="KO" aria-selected="false">한국어</li>
+          <li role="option" data-value="vn.html" data-full="Tiếng Việt" data-code="VN" aria-selected="false">Tiếng Việt</li>
+        </ul>
+      </div>
+      <button class="shareBtn" id="shareBtn" type="button" aria-label="Share" title="Share" data-i18n-attr="aria-label:nav.share;title:nav.share">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        <span class="shareTxt" data-i18n="nav.share">Share</span>
+      </button>
+      <button class="iconBtn" id="themeBtn" type="button" aria-label="Switch theme" title="Switch theme" data-i18n-attr="aria-label:theme.toggle;title:theme.toggle">
+        <svg class="iconSun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4L7 7M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
+        <svg class="iconMoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.3 8.3 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <button class="iconBtn" id="settingsBtn" type="button" aria-label="AI settings" title="AI settings" data-i18n-attr="aria-label:settings.aria;title:settings.aria">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h8M17 7h3M4 17h3M12 17h8"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="page">
+    <div class="pageHead">
+      <div>
+        <h1 data-i18n-html="hero.h1">Draw better, one <em>line</em> at a time.</h1>
+        <p class="lede" data-i18n="hero.lede">Upload a drawing for a scored, specific critique with annotations on the work — or put two to six drawings side by side and see which one reads strongest.</p>
+      </div>
+    </div>
+
+    <div class="modeTabs" id="modeTabs" role="tablist" aria-label="Mode" data-i18n-attr="aria-label:nav.mode">
+      <button type="button" role="tab" data-view="critique" aria-selected="true" id="tabCritique">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.5 5.4 15 16.6 3.8a2 2 0 0 1 2.8 0l.8.8a2 2 0 0 1 0 2.8L9 18.6z"/><path d="M4 20.5 9 18.6"/></svg>
+        <span data-i18n="tab.critique">Critique a drawing</span>
+      </button>
+      <button type="button" role="tab" data-view="compare" aria-selected="false" id="tabCompare">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="7" height="15" rx="1.6"/><rect x="13.5" y="4.5" width="7" height="15" rx="1.6"/></svg>
+        <span data-i18n="tab.compare">Compare drawings</span>
+      </button>
+    </div>
+
+    <!-- ============ CRITIQUE ============ -->
+    <section class="twoCol" id="viewCritique" aria-label="Critique a drawing" style="margin-top:14px">
+      <div class="col">
+        <section class="card stageCard">
+          <div class="stageTop">
+            <span class="lbl"><i></i><span data-i18n="stage.yours">Your drawing</span></span>
+            <div class="stageActions">
+              <button class="miniBtn" id="removeShotBtn" type="button" hidden data-i18n="stage.remove">Remove</button>
+              <button class="miniBtn" id="replaceBtn" type="button" hidden data-i18n="stage.replace">Replace</button>
+            </div>
+          </div>
+          <div class="stage" id="stage">
+            <div class="stageGuide" aria-hidden="true">
+              <svg viewBox="0 0 400 300" preserveAspectRatio="none">
+                <path class="ln" d="M133 0v300M267 0v300M0 100h400M0 200h400"/>
+                <rect class="ln" x="18" y="18" width="364" height="264" rx="8"/>
+              </svg>
+            </div>
+            <img id="art" alt="Your drawing" data-i18n-attr="alt:stage.yours">
+            <div class="stageEmpty" id="stageEmpty">
+              <div class="shotIcon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 20.5 5.4 15 16.6 3.8a2 2 0 0 1 2.8 0l.8.8a2 2 0 0 1 0 2.8L9 18.6z"/><path d="M4 20.5 9 18.6"/><path d="M13.5 7l3.5 3.5"/></svg>
+              </div>
+              <h3 data-i18n="stage.addTitle">Add a drawing</h3>
+              <p data-i18n="stage.addHint">Photograph the page straight on, fill the frame, avoid glare. Transparency is flattened to white.</p>
+              <div class="stageBtns">
+                <button class="btn primary sm" id="cameraBtn" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.4h3.1L8.2 5.6h7.6l1.6 2.8h3.1a1.3 1.3 0 0 1 1.3 1.3v8.2a1.3 1.3 0 0 1-1.3 1.3H3.5a1.3 1.3 0 0 1-1.3-1.3V9.7a1.3 1.3 0 0 1 1.3-1.3z"/><circle cx="12" cy="13.6" r="3.3"/></svg>
+                  <span data-i18n="stage.takePhoto">Take photo</span>
+                </button>
+                <button class="btn ghost sm" id="uploadBtn" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16.5V4.8M7.5 9 12 4.5 16.5 9M4 16.5v3h16v-3"/></svg>
+                  <span data-i18n="stage.upload">Upload</span>
+                </button>
+              </div>
+            </div>
+            <div class="overlayBar" id="overlayBar" hidden>
+              <button class="ovChip" type="button" data-ov="pins" aria-pressed="true"><i></i><span data-i18n="ov.pins">Pins</span></button>
+              <button class="ovChip" type="button" data-ov="score" aria-pressed="true"><i></i><span data-i18n="ov.score">Score</span></button>
+            </div>
+            <div class="scoreBadge" id="scoreBadge" hidden><b id="scoreBadgeVal">—</b><span data-i18n="stage.overall">Overall</span></div>
+            <div class="pinLayer" id="pinLayer"></div>
+            <div class="pinTip" id="pinTip" hidden></div>
+            <div class="analyzing" id="analyzing" hidden>
+              <div class="scanBox">
+                <p class="scanTitle" data-i18n="scan.title">Looking at the work</p>
+                <p class="scanText" id="scanText" aria-live="polite" data-i18n="scan.step1">Reading the marks…</p>
+                <div class="scanBars" aria-hidden="true"><i></i><i></i><i></i></div>
+                <button class="miniBtn" id="scanStop" type="button" data-i18n="scan.stop">Stop</button>
+              </div>
+            </div>
+          </div>
+          <div class="stageFoot">
+            <div class="runRow" style="margin:0">
+              <button class="btn primary" id="analyzeBtn" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 13.9 9l5.8 1.9-5.8 1.9L12 18.6 10.1 12.8 4.3 10.9 10.1 9z"/></svg>
+                <span data-i18n="analyze.btn">Critique this drawing</span>
+              </button>
+            </div>
+            <p class="hintLine" id="analyzeHint" style="margin:8px 0 0" data-i18n="analyze.hint">You get scores for five fundamentals, what is working, what to fix first, and one practice drill.</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="col">
+        <section class="card briefCard" id="briefBar" aria-label="Drawing brief">
+          <div class="setupHead">
+            <h2 data-i18n="brief.title">Your brief</h2>
+            <span class="briefHeadRight">
+              <span class="lbl" id="briefSummary"></span>
+              <span class="hintLine" id="briefHint" data-i18n="brief.hint">Optional — sharpens the critique</span>
+              <button class="briefToggle" id="briefToggle" type="button" aria-expanded="false" aria-controls="briefBody" aria-label="Show drawing brief" data-i18n-attr="aria-label:brief.toggleAria">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+            </span>
+          </div>
+          <div class="briefBody" id="briefBody" hidden>
+          <div class="field">
+            <label for="subjectInput" data-i18n="brief.subject">What is it a drawing of?</label>
+            <input class="input" id="subjectInput" type="text" maxlength="120" placeholder="Portrait study, café interior, hand practice, original character…" data-i18n-attr="placeholder:brief.subjectPh">
+          </div>
+          <div class="field">
+            <label data-i18n="brief.mediumLabel">Medium</label>
+            <div class="chipRow" id="mediumRow" role="radiogroup" aria-label="Medium" data-i18n-attr="aria-label:brief.mediumAria">
+              <button class="chipOpt" type="button" role="radio" data-medium="pencil" aria-checked="false"><span data-i18n="med.pencil">Pencil</span></button>
+              <button class="chipOpt" type="button" role="radio" data-medium="ink" aria-checked="false"><span data-i18n="med.ink">Ink</span></button>
+              <button class="chipOpt" type="button" role="radio" data-medium="digital" aria-checked="false"><span data-i18n="med.digital">Digital</span></button>
+              <button class="chipOpt" type="button" role="radio" data-medium="paint" aria-checked="false"><span data-i18n="med.paint">Paint</span></button>
+            </div>
+          </div>
+          <div class="field">
+            <label data-i18n="brief.levelLabel">Level</label>
+            <div class="chipRow" id="levelRow" role="radiogroup" aria-label="Experience level" data-i18n-attr="aria-label:brief.levelAria">
+              <button class="chipOpt" type="button" role="radio" data-level="beginner" aria-checked="false"><span data-i18n="lvl.beginner">Beginner</span></button>
+              <button class="chipOpt" type="button" role="radio" data-level="intermediate" aria-checked="false"><span data-i18n="lvl.intermediate">Intermediate</span></button>
+              <button class="chipOpt" type="button" role="radio" data-level="advanced" aria-checked="false"><span data-i18n="lvl.advanced">Advanced</span></button>
+            </div>
+          </div>
+              </div>
+        </section>
+
+        <section class="card feedbackCard" id="feedbackCard" aria-label="Critique" data-i18n-attr="aria-label:fb.title">
+          <div class="cardHead">
+            <h2 data-i18n="fb.title">Critique</h2>
+            <span class="badge" id="fbBadge" data-i18n="fb.badgeNone">No critique</span>
+          </div>
+          <p class="fbErr" id="fbError" hidden></p>
+          <div class="fbEmpty" id="fbEmpty">
+            <div class="fbSkel" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="fbBody" id="fbBody" hidden>
+            <div class="fbTop">
+              <div class="ring">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#3a6f9e"/>
+                      <stop offset="60%" stop-color="#2f5f8c"/>
+                      <stop offset="100%" stop-color="#8fb7dc"/>
+                    </linearGradient>
+                  </defs>
+                  <circle class="track" cx="50" cy="50" r="42"/>
+                  <circle class="fill" id="ringFill" cx="50" cy="50" r="42" stroke-dasharray="263.9" stroke-dashoffset="263.9"/>
+                </svg>
+                <div class="ringVal"><b id="overallScore">—</b><span data-i18n="fb.ofTen">of 10</span></div>
+              </div>
+              <div class="fbVerdict">
+                <b id="verdict">—</b>
+                <p id="readLine">—</p>
+              </div>
+            </div>
+
+            <div class="scoreList" id="scoreList"></div>
+
+            <section class="fbSection">
+              <h3 data-i18n="fb.whatWorks">What works</h3>
+              <ul class="posList" id="posList"></ul>
+            </section>
+
+            <section class="fbSection">
+              <h3 data-i18n="fb.fixNext">What to fix next</h3>
+              <div class="critList" id="critList"></div>
+            </section>
+
+            <section class="fbSection">
+              <h3 data-i18n="fb.nextSteps">Next steps</h3>
+              <ol class="stepsList" id="stepsList"></ol>
+            </section>
+
+            <section class="fbSection" id="drillSection">
+              <h3 data-i18n="fb.drill">One drill for today</h3>
+              <div class="drill">
+                <span class="dIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 1-8.5 8.5"/><path d="M12 7.5V12l3 2"/><path d="M3.5 12H7"/></svg></span>
+                <div class="drillText">
+                  <b id="drillTitle">—</b>
+                  <p id="drillText">—</p>
+                  <span class="drillTime" id="drillTime">—</span>
+                </div>
+              </div>
+            </section>
+
+            <div class="fbActions">
+              <button class="btn ghost" id="newWorkBtn" type="button" data-i18n="fb.another">Critique another</button>
+              <button class="btn primary" id="goCompareBtn" type="button" data-i18n="fb.toCompare">Compare versions</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ============ COMPARE ============ -->
+    <section id="viewCompare" hidden aria-label="Compare drawings" data-i18n-attr="aria-label:cmp.aria" style="margin-top:14px">
+      <div class="cmpWrap">
+        <div class="col">
+          <section class="card" style="padding:13px 14px 15px">
+            <div class="setupHead" style="margin-bottom:11px">
+              <h2 data-i18n="cmp.title">Drawings to compare</h2>
+              <span class="lbl" id="cmpCount">2 of 4</span>
+            </div>
+            <div class="cmpGrid" id="cmpGrid"></div>
+            <button class="addSlotBtn" id="addSlotBtn" type="button" style="margin-top:10px;width:100%">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              <span data-i18n="cmp.addAnother">Add another drawing</span>
+            </button>
+            <div class="runRow">
+              <button class="btn primary" id="compareBtn" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M9 19V9M14 19v-7M19 19V7"/></svg>
+                <span data-i18n="cmp.scoreRank">Score and rank</span>
+              </button>
+            </div>
+            <p class="hintLine" data-i18n="cmp.hint">Two to six drawings. Upload the same subject across attempts, or different pieces — the ranking uses the brief above.</p>
+          </section>
+        </div>
+
+        <div class="col">
+          <section class="card">
+            <div class="cardHead">
+              <h2 data-i18n="rank.title">Ranking</h2>
+              <span class="badge" id="cmpBadge" data-i18n="rank.badgeNone">Not scored</span>
+            </div>
+            <div class="cmpEmptyState" id="cmpEmpty">
+              <div class="fbSkel" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="cmpResult" id="cmpResult" hidden>
+              <div class="winnerBanner">
+                <span class="medal" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="15" r="5.5"/><path d="M9 9 7 3.5h10L15 9"/><path d="m12 12.6.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z"/></svg></span>
+                <div>
+                  <b id="cmpWinner">—</b>
+                  <p id="cmpReason">—</p>
+                </div>
+              </div>
+              <div class="rankList" id="rankList"></div>
+              <div class="tableWrap"><table class="critTable" id="critTable"></table></div>
+              <p class="adviceNote">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 13.9 9l5.8 1.9-5.8 1.9L12 18.6 10.1 12.8 4.3 10.9 10.1 9z"/></svg>
+                <span id="cmpAdvice">—</span>
+              </p>
+              <div class="cmpActions">
+                <button class="btn ghost" id="rescoreBtn" type="button" data-i18n="rank.rescore">Score again</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="footIcons">
+    <button class="footIcon" id="footShare" type="button" aria-label="Share" title="Share" data-i18n-attr="aria-label:nav.share;title:nav.share">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+    </button>
+    <button class="footIcon" id="contactBtn" type="button" data-contact-open aria-label="Contact" title="Contact" data-i18n-attr="aria-label:contact.title;title:contact.title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+    </button>
+    <a class="footIcon" href="https://github.com/jctansg" target="_blank" rel="noopener" aria-label="GitHub: jctansg" title="GitHub" data-i18n-attr="title:foot.github">
+      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+    </a>
+  </div>
+</footer>
+
+<input type="file" id="uploadInput" accept="image/*" hidden>
+<input type="file" id="cameraInput" accept="image/*" capture="environment" hidden>
+
+<div class="sheet" id="settingsSheet" hidden>
+  <div class="sheetBackdrop" data-close-settings></div>
+  <form class="sheetPanel" id="settingsForm" novalidate aria-labelledby="settingsTitle">
+    <div class="sheetHead">
+      <div>
+        <h2 id="settingsTitle" data-i18n="set.title">AI settings</h2>
+        <p data-i18n="set.desc">Any OpenAI-compatible chat completions API with vision: OpenAI, OpenRouter, Google, LM Studio, Ollama…</p>
+      </div>
+      <button class="closeBtn" type="button" data-close-settings aria-label="Close settings" data-i18n-attr="aria-label:set.closeAria">✕</button>
+    </div>
+    <div class="field" style="margin-top:0">
+      <label for="cfgUrl" data-i18n="set.url">Base URL</label>
+      <input class="input" id="cfgUrl" type="url" autocomplete="off" spellcheck="false" placeholder="https://api.openai.com/v1">
+      <p class="hintLine"><span data-i18n="set.resolved">Resolved endpoint:</span> <code id="cfgResolved">—</code></p>
+    </div>
+    <div class="field">
+      <label for="cfgKey" data-i18n="set.key">API key</label>
+      <div class="keyRow">
+        <input class="input" id="cfgKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-…">
+        <button class="btn ghost sm" id="toggleKey" type="button" data-i18n="set.show">Show</button>
+      </div>
+      <p class="hintLine" data-i18n="set.keyHint">Leave blank for local servers that need no auth.</p>
+    </div>
+    <div class="field">
+      <label for="cfgModel" data-i18n="set.model">Model</label>
+      <div class="keyRow">
+        <input class="input" id="cfgModel" type="text" autocomplete="off" spellcheck="false" placeholder="gpt-4o-mini">
+        <button class="btn ghost sm" id="fetchModels" type="button" data-i18n="set.list">List</button>
+      </div>
+      <div class="modelChips" id="modelChips" hidden></div>
+    </div>
+    <div class="field">
+      <label for="cfgTemp" data-i18n="set.temp">Temperature</label>
+      <input id="cfgTemp" type="range" min="0" max="1" step="0.1" value="0.3">
+    </div>
+    <div class="sheetFoot">
+      <button class="btn ghost sm" id="testConn" type="button" data-i18n="set.test">Test connection</button>
+      <button class="btn primary" id="saveSettings" type="submit" data-i18n="set.save">Save</button>
+      <p class="testResult" id="testResult"></p>
+    </div>
+    <p class="privacy" data-i18n-html="set.privacy"><b>Private by default.</b> No backend, no analytics. Your key stays in this browser; drawings go only to the endpoint you enter, when you ask for a critique. Nothing is stored after you close the tab.</p>
+  </form>
+</div>
+
+
+<!-- ============================ CONTACT ============================ -->
+<div class="sheet" id="contactSheet" hidden>
+  <div class="sheetBackdrop" data-close-contact></div>
+  <div class="sheetPanel contactPanel" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+    <div class="sheetHead">
+      <div>
+        <h2 id="contactTitle" data-i18n="contact.title">Contact</h2>
+        <p data-i18n="contact.desc">Questions, feedback, or bug reports — we read every message.</p>
+      </div>
+      <button class="closeBtn" type="button" data-close-contact aria-label="Close" data-i18n-attr="aria-label:ui.close">✕</button>
+    </div>
+    <form id="contactForm" novalidate>
+      <label class="cField"><span data-i18n="contact.name">Name</span>
+        <input class="input" id="cfName" name="name" type="text" required maxlength="100" autocomplete="name">
+      </label>
+      <label class="cField"><span data-i18n="contact.email">Email</span>
+        <input class="input" id="cfEmail" name="email" type="email" required maxlength="200" autocomplete="email">
+      </label>
+      <label class="cField"><span data-i18n="contact.message">Message</span>
+        <textarea class="input" id="cfMessage" name="message" rows="5" required minlength="10" maxlength="5000"></textarea>
+      </label>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn primary cSend" id="cfSend" type="submit"><span data-i18n="contact.send">Send</span></button>
+      <p class="cStatus" id="contactStatus" role="status" hidden></p>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+
+<script type="module" src="app.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
