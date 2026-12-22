@@ -3,9 +3,9 @@
  * Cache-first for allow-listed CDN assets, network-first for same-origin
  * files (cache used as the offline fallback). User-configured AI API calls
  * are never intercepted or cached.
- * Cache name: sketchcheck-ai-v1.
+ * Cache name: sketchcheck-ai-v2.
  */
-const CACHE = 'sketchcheck-ai-v1';
+const CACHE = 'sketchcheck-ai-v2';
 
 const CDN_HOSTS = [
   'fonts.googleapis.com',
